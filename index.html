@@ -1,592 +1,171 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ISMS-P 가상 인터뷰 문제은행 뷰어 v2.1</title>
-  <!-- 폐쇄망 환경에서는 로컬 xlsx.full.min.js로 교체 권장 -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" crossorigin="anonymous"></script>
-  <style>
-    :root {
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --primary: #1f3a5f;
-      --primary-soft: #eef2f7;
-      --accent: #2563eb;
-      --border: #e5e7eb;
-      --ok: #15803d;
-      --ok-bg: #f0fdf4;
-      --bad: #b91c1c;
-      --bad-bg: #fef2f2;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-    }
-    .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 16px 72px; }
-    header { margin-bottom: 18px; }
-    h1 { margin: 0 0 6px; font-size: 24px; }
-    .sub { color: var(--muted); font-size: 14px; }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-    }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
-    select.ctrl {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 13px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .set-card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; background: #fff; }
-    .set-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
-    .set-title { font-size: 13px; font-weight: 700; color: var(--accent); }
-    .badge {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .interview-box {
-      font-size: 15px;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      white-space: pre-line;
-      word-break: keep-all;
-    }
-    .choices { display: grid; gap: 9px; }
-    .choice-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 15px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 15px;
-      line-height: 1.45;
-      cursor: pointer;
-    }
-    .choice-btn.picked { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; font-weight: 700; }
-    .choice-btn.correct-choice { background: var(--ok-bg); border-color: #86efac; color: var(--ok); font-weight: 700; }
-    .choice-btn.wrong-choice { background: var(--bad-bg); border-color: #fca5a5; color: var(--bad); font-weight: 700; }
-    .explain { margin-top: 14px; padding: 14px; border-radius: 10px; font-size: 14px; }
-    .explain.ok { background: var(--ok-bg); border: 1px solid #bbf7d0; color: var(--ok); }
-    .explain.bad { background: var(--bad-bg); border: 1px solid #fecaca; color: var(--bad); }
-    .explain-body { color: var(--text); margin-top: 8px; }
-    .case-box {
-      margin-top: 8px;
-      padding: 11px 13px;
-      border-radius: 8px;
-      background: #f9fafb;
-      border: 1px dashed #cbd5e1;
-      font-size: 14px;
-      white-space: pre-line;
-    }
-    .case-box.hit { background: var(--warn-bg); border: 1px solid var(--warn-border); }
-    .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .hidden { display: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISMS-P 인터뷰 문제은행(by Claude)</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+body{font-family:system-ui,"Malgun Gothic",sans-serif;max-width:900px;margin:0 auto;padding:16px;background:#f4f6fa;color:#111;line-height:1.5}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin-bottom:14px}
+.iv{white-space:pre-line;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;font-size:15px}
+.opt{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin-top:6px;cursor:pointer}
+.opt.ok{background:#f0fdf4;border-color:#86efac}
+.opt.ng{background:#fef2f2;border-color:#fca5a5}
+.exp{font-size:14px;color:#374151;margin-top:4px}
+button{padding:9px 16px;border-radius:8px;border:1px solid #2563eb;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button.sec{background:#fff;color:#111;border-color:#d1d5db}
+.muted{color:#6b7280;font-size:13px}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>ISMS-P 가상 인터뷰 문제은행 뷰어 v2.1</h1>
-    <div class="sub">엑셀 A~G열 구조 지원: A열(가상인터뷰) · B열(알맞는 결함사례) · C열(알맞는 인증항목) · D열(알맞지 않는 결함사례) · E열(알맞지 않는 인증항목) · F열(출제유형) · G열(메모)</div>
-  </header>
+<h2>ISMS-P 인터뷰 문제 출제</h2>
 
-  <section class="panel" id="configPanel">
-    <div class="row">
-      <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" />
-      <button class="btn" id="resetDeckBtn" type="button">1회독 큐 초기화</button>
-      <span id="statusText" class="sub">엑셀(.xlsx/.xls) 또는 CSV 파일을 업로드하세요.</span>
-    </div>
+<div class="card">
+  <input type="file" id="file" accept=".xlsx">
+  <span id="status" class="muted">문제은행 엑셀(.xlsx)을 업로드하세요.</span>
+  <div style="margin-top:10px">
+    <button id="start" disabled>문제 출제</button>
+    <span id="score" class="muted"></span>
+  </div>
+</div>
 
-    <div class="row" style="margin-top: 14px;">
-      <label for="setsPerPageSelect"><strong>페이지당 문항 수</strong></label>
-      <select id="setsPerPageSelect" class="ctrl">
-        <option value="5" selected>5문항</option>
-        <option value="6">6문항</option>
-        <option value="7">7문항</option>
-        <option value="8">8문항</option>
-        <option value="9">9문항</option>
-        <option value="10">10문항</option>
-      </select>
-      <label for="sheetSelect"><strong>시트 선택</strong></label>
-      <select id="sheetSelect" class="ctrl" disabled>
-        <option value="">자동(Questions 우선)</option>
-      </select>
-    </div>
+<div id="quiz"></div>
 
-    <div style="margin-top: 14px;">
-      <strong>출제유형 필터 (F열 기준)</strong>
-      <div class="chips" id="typeChips"></div>
-    </div>
-
-    <div class="row" style="margin-top: 16px;">
-      <button class="btn primary" id="startBtn" type="button">문제 출제 시작</button>
-      <span id="deckProgressText" class="sub"></span>
-      <span id="scoreText" class="sub"></span>
-    </div>
-    <div class="meta">※ 보기 5개는 인증항목 중복 없이 구성하며, C열/E열 후보가 5개 미만인 세트는 전체 문제은행의 고유 인증항목으로 보완합니다.</div>
-  </section>
-
-  <section class="panel hidden" id="quizPanel">
-    <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
-      <h2 style="margin:0; font-size:18px;">문제 페이지</h2>
-      <span id="quizDeckText" class="sub"></span>
-    </div>
-    <div id="questionList"></div>
-    <div class="row" style="margin-top: 14px;">
-      <button class="btn primary" id="gradeBtn" type="button">채점하기</button>
-      <button class="btn" id="backToConfigBtn" type="button">설정으로 돌아가기</button>
-    </div>
-  </section>
-
-  <section class="panel hidden" id="gradePanel">
-    <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
-      <h2 style="margin:0; font-size:18px;">채점 및 해설 페이지</h2>
-      <span id="gradeScoreText" class="sub"></span>
-    </div>
-    <div id="gradeList"></div>
-    <div class="row" style="margin-top: 14px;">
-      <button class="btn primary" id="nextBtn" type="button">다음문제</button>
-      <button class="btn" id="gradeToConfigBtn" type="button">설정으로 돌아가기</button>
-    </div>
-  </section>
+<div id="actions" class="card" style="display:none">
+  <button id="grade">채점하기</button>
+  <button id="next" class="sec" style="display:none">다음 문제</button>
 </div>
 
 <script>
 "use strict";
+const PER_PAGE = 5;
+let SETS = [];   // {id, interview, pool:[{code,name,verdict,cases,expl}]}
+let queue = [];  // 1회독 큐 (세트 인덱스)
+let cur = [];    // 현재 페이지 문항: {set, target, shown}
+let graded = false, right = 0, total = 0;
 
-const CHOICES_PER_SET = 5;
-const MAX_FILE_BYTES = 25 * 1024 * 1024;
-const MAX_ROWS = 20000;
-
-let workbookCache = null;
-let fileNameCache = "";
-let questionBank = [];
-let allCertItems = [];
-let selectedTypes = new Set();
-let deckQueue = [];
-let deckTotalCount = 0;
-let deckCycleCount = 1;
-let currentSets = [];
-let userAnswers = {};
-
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function splitPipeItems(raw) {
-  const text = String(raw ?? "").trim();
-  if (!text) return [];
-  return Array.from(new Set(
-    text.split(/\s*\|\s*|\r?\n+/)
-      .map(s => s.trim())
-      .filter(Boolean)
-  ));
-}
-
-function normalizeCertKey(label) {
-  const m = String(label ?? "").trim().match(/^(\d+(?:\.\d+)+)/);
-  if (m) return m[1];
-  return String(label ?? "").trim().toLowerCase().replace(/\s+/g, "");
-}
-
-function shuffle(arr) {
-  const a = arr.slice();
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => {
+  a = a.slice();
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
-}
-
-function isHeaderRow(row) {
-  const c0 = String(row?.[0] ?? "").trim().toLowerCase();
-  const c1 = String(row?.[1] ?? "").trim().toLowerCase();
-  return c0.includes("가상인터뷰") || c0.includes("a열") || c1.includes("결함사례") || c1.includes("b열");
-}
-
-function detectMode(typeText) {
-  const t = String(typeText ?? "").trim();
-  if (t.includes("양호") || t.includes("비해당") || t.includes("알맞지 않")) {
-    return "non_vulnerable";
-  }
-  return "vulnerable";
-}
-
-function parseRowsToBank(rawRows) {
-  const nonEmpty = (rawRows || []).filter(
-    r => Array.isArray(r) && r.some(v => String(v ?? "").trim() !== "")
-  );
-  if (nonEmpty.length > MAX_ROWS) {
-    throw new Error(`행 수가 최대 허용치(${MAX_ROWS}행)를 초과했습니다.`);
-  }
-  const body = (nonEmpty.length && isHeaderRow(nonEmpty[0])) ? nonEmpty.slice(1) : nonEmpty;
-  const bank = [];
-  const certMap = new Map();
-
-  body.forEach((r, idx) => {
-    const interview = String(r[0] ?? "").trim();
-    const matchCases = String(r[1] ?? "").trim();
-    const matchItems = splitPipeItems(r[2]);
-    const mismatchCases = String(r[3] ?? "").trim();
-    const mismatchItems = splitPipeItems(r[4]);
-    const rawType = String(r[5] ?? "취약 항목 선택").trim() || "취약 항목 선택";
-    const note = String(r[6] ?? "").trim();
-
-    if (!interview || (!matchItems.length && !mismatchItems.length)) return;
-
-    const mode = detectMode(rawType);
-    const correctPool = mode === "non_vulnerable" ? mismatchItems : matchItems;
-    const distractorPool = mode === "non_vulnerable" ? matchItems : mismatchItems;
-
-    [...matchItems, ...mismatchItems].forEach(label => {
-      const key = normalizeCertKey(label);
-      if (key && !certMap.has(key)) certMap.set(key, label);
-    });
-
-    if (!correctPool.length) return;
-
-    bank.push({
-      id: idx + 1,
-      interview,
-      matchCases,
-      matchItems,
-      mismatchCases,
-      mismatchItems,
-      rawType,
-      mode,
-      note,
-      correctPool,
-      distractorPool
-    });
-  });
-
-  return { bank, allCertItems: Array.from(certMap.entries()).map(([key, label]) => ({ key, label })) };
-}
-
-function getFilteredBank() {
-  if (!selectedTypes.size) return questionBank;
-  const filtered = questionBank.filter(q => selectedTypes.has(q.rawType));
-  return filtered.length ? filtered : questionBank;
-}
-
-function getSetsPerPage() {
-  const v = Number(document.getElementById("setsPerPageSelect").value);
-  return Number.isFinite(v) && v >= 5 && v <= 10 ? v : 5;
-}
-
-function updateDeckLabel() {
-  const done = Math.max(0, deckTotalCount - deckQueue.length);
-  const text = deckTotalCount > 0
-    ? `1회독 큐: ${deckCycleCount}회차 · ${done}/${deckTotalCount} 문항 출제됨 (남은 ${deckQueue.length}개)`
-    : "";
-  document.getElementById("deckProgressText").textContent = text;
-  document.getElementById("quizDeckText").textContent = text;
-}
-
-function rebuildDeck(keepCycle = false) {
-  const pool = getFilteredBank();
-  deckQueue = shuffle(pool);
-  deckTotalCount = pool.length;
-  if (!keepCycle) deckCycleCount = 1;
-  updateDeckLabel();
-}
-
-function drawBatch(count) {
-  if (!deckQueue.length) {
-    deckCycleCount += 1;
-    rebuildDeck(true);
-  }
-  const batch = deckQueue.splice(0, Math.min(count, deckQueue.length));
-  updateDeckLabel();
-  return batch;
-}
-
-function renderTypeChips() {
-  const wrap = document.getElementById("typeChips");
-  wrap.innerHTML = "";
-  const types = Array.from(new Set(questionBank.map(q => q.rawType)));
-  if (!types.length) return;
-
-  const allChip = document.createElement("button");
-  allChip.type = "button";
-  allChip.className = "chip" + (selectedTypes.size === types.length ? " selected" : "");
-  allChip.textContent = "전체";
-  allChip.onclick = () => {
-    selectedTypes = selectedTypes.size === types.length ? new Set() : new Set(types);
-    renderTypeChips();
-    rebuildDeck(false);
-  };
-  wrap.appendChild(allChip);
-
-  types.forEach(t => {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "chip" + (selectedTypes.has(t) ? " selected" : "");
-    chip.textContent = t;
-    chip.onclick = () => {
-      if (selectedTypes.has(t)) selectedTypes.delete(t);
-      else selectedTypes.add(t);
-      renderTypeChips();
-      rebuildDeck(false);
-    };
-    wrap.appendChild(chip);
-  });
-}
-
-function buildQuestionChoices(q) {
-  const used = new Set();
-  const choices = [];
-
-  const answerLabel = shuffle(q.correctPool)[0];
-  const answerKey = normalizeCertKey(answerLabel);
-  used.add(answerKey);
-  choices.push({ key: answerKey, label: answerLabel, isCorrect: true });
-
-  for (const dLabel of shuffle(q.distractorPool)) {
-    if (choices.length >= CHOICES_PER_SET) break;
-    const k = normalizeCertKey(dLabel);
-    if (!k || used.has(k)) continue;
-    used.add(k);
-    choices.push({ key: k, label: dLabel, isCorrect: false });
-  }
-
-  for (const item of shuffle(allCertItems)) {
-    if (choices.length >= CHOICES_PER_SET) break;
-    if (!item.key || used.has(item.key)) continue;
-    used.add(item.key);
-    choices.push({ key: item.key, label: item.label, isCorrect: false });
-  }
-
-  const shuffled = shuffle(choices);
-  return {
-    choices: shuffled,
-    answerIndex: shuffled.findIndex(c => c.isCorrect)
-  };
-}
-
-function showView(view) {
-  document.getElementById("configPanel").classList.toggle("hidden", view === "grade");
-  document.getElementById("quizPanel").classList.toggle("hidden", view !== "quiz");
-  document.getElementById("gradePanel").classList.toggle("hidden", view !== "grade");
-}
-
-function loadSheetByName(sheetName) {
-  if (!workbookCache) return;
-  const target = sheetName || (workbookCache.SheetNames.includes("Questions") ? "Questions" : workbookCache.SheetNames[0]);
-  const rows = XLSX.utils.sheet_to_json(workbookCache.Sheets[target], { header: 1, defval: "" });
-  const parsed = parseRowsToBank(rows);
-  questionBank = parsed.bank;
-  allCertItems = parsed.allCertItems;
-  selectedTypes = new Set(questionBank.map(q => q.rawType));
-  currentSets = [];
-  userAnswers = {};
-  document.getElementById("scoreText").textContent = "";
-  renderTypeChips();
-  rebuildDeck(false);
-
-  if (!questionBank.length) {
-    document.getElementById("statusText").textContent = `${fileNameCache} (${target}): 출제 가능한 문항이 없습니다. A·C·E·F열 형식을 확인하세요.`;
-  } else {
-    document.getElementById("statusText").textContent = `${fileNameCache} (${target}): 총 ${questionBank.length}세트 · 고유 인증항목 ${allCertItems.length}개 로드됨`;
-  }
-}
-
-function renderQuiz() {
-  if (!questionBank.length) {
-    document.getElementById("statusText").textContent = "먼저 문제은행 엑셀/CSV 파일을 업로드하세요.";
-    return;
-  }
-  userAnswers = {};
-  const batch = drawBatch(getSetsPerPage());
-  currentSets = batch.map(q => {
-    const built = buildQuestionChoices(q);
-    return { q, choices: built.choices, answerIndex: built.answerIndex };
-  });
-
-  const list = document.getElementById("questionList");
-  list.innerHTML = "";
-
-  currentSets.forEach((set, idx) => {
-    const instruction = set.q.mode === "non_vulnerable"
-      ? "인터뷰 기준 취약으로 볼 수 없는(양호·비해당) 인증항목을 고르시오."
-      : "인터뷰 기준 취약으로 볼 수 있는 인증항목을 고르시오.";
-
-    const card = document.createElement("div");
-    card.className = "set-card";
-    card.innerHTML = `
-      <div class="set-meta">
-        <span class="set-title">문제 ${idx + 1} / ${currentSets.length}</span>
-        <span class="badge">${escapeHtml(set.q.rawType)}</span>
-      </div>
-      <div class="meta" style="margin-bottom:8px;"><strong>${escapeHtml(instruction)}</strong></div>
-      <div class="interview-box">${escapeHtml(set.q.interview)}</div>
-      <div class="choices">
-        ${set.choices.map((c, cIdx) => `<button type="button" class="choice-btn" data-set="${idx}" data-choice="${cIdx}">${cIdx + 1}. ${escapeHtml(c.label)}</button>`).join("")}
-      </div>
-    `;
-    list.appendChild(card);
-  });
-
-  list.querySelectorAll(".choice-btn").forEach(btn => {
-    btn.onclick = () => {
-      const sIdx = Number(btn.dataset.set);
-      const cIdx = Number(btn.dataset.choice);
-      userAnswers[sIdx] = cIdx;
-      btn.parentElement.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("picked"));
-      btn.classList.add("picked");
-    };
-  });
-
-  document.getElementById("scoreText").textContent = "";
-  showView("quiz");
-}
-
-function gradeAndShow() {
-  if (!currentSets.length) return;
-  let score = 0;
-  const gradeList = document.getElementById("gradeList");
-  gradeList.innerHTML = "";
-
-  currentSets.forEach((set, idx) => {
-    const picked = userAnswers[idx];
-    const isRight = picked === set.answerIndex;
-    if (isRight) score++;
-
-    const choicesHtml = set.choices.map((c, cIdx) => {
-      let cls = "choice-btn";
-      if (cIdx === set.answerIndex) cls += " correct-choice";
-      else if (cIdx === picked && !isRight) cls += " wrong-choice";
-      return `<div class="${cls}" style="cursor:default;">${cIdx + 1}. ${escapeHtml(c.label)}</div>`;
-    }).join("");
-
-    const card = document.createElement("div");
-    card.className = "set-card";
-    card.innerHTML = `
-      <div class="set-meta">
-        <span class="set-title">문제 ${idx + 1} / ${currentSets.length}</span>
-        <span class="badge">${escapeHtml(set.q.rawType)}</span>
-      </div>
-      <div class="interview-box">${escapeHtml(set.q.interview)}</div>
-      <div class="choices">${choicesHtml}</div>
-      <div class="explain ${isRight ? "ok" : "bad"}">
-        <strong>${isRight ? "정답" : "오답"}</strong> (정답: ${set.answerIndex + 1}번 ${escapeHtml(set.choices[set.answerIndex].label)})
-        <div class="explain-body">
-          <div><strong>B열 알맞는 결함사례</strong> (${escapeHtml(set.q.matchItems.join(" | ") || "-")})</div>
-          <div class="case-box ${set.q.mode === "vulnerable" ? "hit" : ""}">${escapeHtml(set.q.matchCases || "-")}</div>
-          <div style="margin-top:10px;"><strong>D열 알맞지 않는 결함사례</strong> (${escapeHtml(set.q.mismatchItems.join(" | ") || "-")})</div>
-          <div class="case-box ${set.q.mode === "non_vulnerable" ? "hit" : ""}">${escapeHtml(set.q.mismatchCases || "-")}</div>
-          ${set.q.note ? `<div class="meta"><strong>G열 검토 메모:</strong> ${escapeHtml(set.q.note)}</div>` : ""}
-        </div>
-      </div>
-    `;
-    gradeList.appendChild(card);
-  });
-
-  const summary = `이번 페이지 점수: ${score} / ${currentSets.length}`;
-  document.getElementById("gradeScoreText").textContent = summary;
-  document.getElementById("scoreText").textContent = summary;
-  showView("grade");
-}
-
-document.getElementById("fileInput").addEventListener("change", async (e) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  if (file.size > MAX_FILE_BYTES) {
-    document.getElementById("statusText").textContent = "파일 크기가 25MB를 초과합니다.";
-    e.target.value = "";
-    return;
-  }
-  if (typeof XLSX === "undefined") {
-    document.getElementById("statusText").textContent = "엑셀 파서(xlsx)가 로드되지 않았습니다.";
-    e.target.value = "";
-    return;
-  }
-  try {
-    const buf = await file.arrayBuffer();
-    const wb = XLSX.read(buf, { type: "array", cellFormula: false, cellHTML: false });
-    if (!wb.SheetNames?.length) throw new Error("시트가 없습니다.");
-    workbookCache = wb;
-    fileNameCache = file.name;
-
-    const sel = document.getElementById("sheetSelect");
-    sel.innerHTML = wb.SheetNames.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("");
-    sel.disabled = false;
-    const defaultSheet = wb.SheetNames.includes("Questions") ? "Questions" : wb.SheetNames[0];
-    sel.value = defaultSheet;
-    loadSheetByName(defaultSheet);
-  } catch (err) {
-    document.getElementById("statusText").textContent = `파일 로드 실패: ${err.message || "형식 오류"}`;
-  } finally {
-    e.target.value = "";
-  }
-});
-
-document.getElementById("sheetSelect").addEventListener("change", (e) => {
-  loadSheetByName(e.target.value);
-});
-
-document.getElementById("resetDeckBtn").onclick = () => {
-  rebuildDeck(false);
-  document.getElementById("scoreText").textContent = "";
 };
-document.getElementById("startBtn").onclick = renderQuiz;
-document.getElementById("gradeBtn").onclick = gradeAndShow;
-document.getElementById("nextBtn").onclick = renderQuiz;
-document.getElementById("backToConfigBtn").onclick = () => showView("config");
-document.getElementById("gradeToConfigBtn").onclick = () => showView("config");
+const refillQueue = () => { queue = shuffle(SETS.map((_, i) => i)); };
+
+// 엑셀 로드: 시트 "문제"(세트ID, 가상 인터뷰), "보기풀"(세트ID, 인증항목 코드/명칭, 판정, 근거 결함사례 번호, 해설)
+$("file").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const wb = XLSX.read(await f.arrayBuffer(), { type: "array" });
+    const qs = XLSX.utils.sheet_to_json(wb.Sheets["문제"], { defval: "" });
+    const ps = XLSX.utils.sheet_to_json(wb.Sheets["보기풀"], { defval: "" });
+    const pools = {};
+    ps.forEach(r => {
+      const id = String(r["세트ID"]).trim();
+      (pools[id] ??= []).push({
+        code: String(r["인증항목 코드"]).trim(),
+        name: String(r["인증항목 명칭"]).trim(),
+        verdict: String(r["판정"]).trim(),
+        cases: String(r["근거 결함사례 번호"]).trim(),
+        expl: String(r["해설"]).trim()
+      });
+    });
+    SETS = qs.map(r => {
+      const id = String(r["세트ID"]).trim();
+      return { id, interview: String(r["가상 인터뷰"]), pool: pools[id] || [] };
+    }).filter(s => s.pool.length >= 5);
+    if (!SETS.length) throw new Error("출제 가능한 세트가 없습니다. 시트명(문제, 보기풀)과 열 이름을 확인하세요.");
+    refillQueue();
+    $("status").textContent = `${SETS.length}세트 로드됨`;
+    $("start").disabled = false;
+  } catch (err) {
+    $("status").textContent = "파일 로드 실패: " + err.message;
+  }
+};
+
+// 세트 1개에서 5개 무작위 추출 (정답 1~4개 조건, 출제 방향 무작위)
+function draw(set) {
+  for (let t = 0; t < 50; t++) {
+    const target = Math.random() < 0.5 ? "맞음" : "아님";
+    const pick = shuffle(set.pool).slice(0, 5);
+    const k = pick.filter(o => o.verdict === target).length;
+    if (k >= 1 && k <= 4) return { set, target, shown: shuffle(pick) };
+  }
+  return null;
+}
+
+function nextPage() {
+  const page = [];
+  let guard = 0;
+  while (page.length < PER_PAGE && guard < SETS.length * 2 + PER_PAGE) {
+    if (!queue.length) refillQueue();
+    const d = draw(SETS[queue.shift()]);
+    guard++;
+    if (d) page.push(d);
+  }
+  cur = page;
+  graded = false;
+  render();
+}
+
+function render() {
+  $("quiz").innerHTML = cur.map((q, i) => `
+    <div class="card">
+      <div class="muted">문제 ${i + 1} / ${cur.length}</div>
+      <p><b>${q.target === "맞음"
+        ? "인터뷰 기준 취약으로 볼 수 있는 인증항목을 모두 고르시오."
+        : "인터뷰 기준 취약으로 볼 수 없는 인증항목을 모두 고르시오."}</b></p>
+      <div class="iv">${esc(q.set.interview)}</div>
+      <div id="o${i}">
+        ${q.shown.map((o, j) => `
+          <label class="opt"><input type="checkbox" name="q${i}" value="${j}"> ${esc(o.code)} ${esc(o.name)}</label>
+        `).join("")}
+      </div>
+      <div id="r${i}"></div>
+    </div>`).join("");
+  $("actions").style.display = cur.length ? "block" : "none";
+  $("grade").disabled = false;
+  $("next").style.display = "none";
+}
+
+// 완전 일치 채점 + 보기별 해설
+function grade() {
+  if (graded || !cur.length) return;
+  graded = true;
+  cur.forEach((q, i) => {
+    const boxes = document.querySelectorAll(`input[name=q${i}]`);
+    const picked = new Set([...boxes].filter(b => b.checked).map(b => +b.value));
+    const ans = new Set(q.shown.map((o, j) => o.verdict === q.target ? j : -1).filter(j => j >= 0));
+    const ok = picked.size === ans.size && [...picked].every(j => ans.has(j));
+    total++; if (ok) right++;
+    $("o" + i).style.display = "none";
+    $("r" + i).innerHTML = `
+      <p><b style="color:${ok ? "#15803d" : "#b91c1c"}">${ok ? "정답" : "오답"}</b>
+         · 정답 ${ans.size}개 (${q.target === "맞음" ? "맞는 것" : "틀린 것"} 찾기)</p>
+      ${q.shown.map((o, j) => {
+        const cls = ans.has(j) ? "ok" : (picked.has(j) ? "ng" : "");
+        const mark = ans.has(j) ? "✔ 정답 · " : (picked.has(j) ? "✘ 선택 오답 · " : "");
+        return `<div class="opt ${cls}">
+          ${mark}<b>${esc(o.code)} ${esc(o.name)}</b> — 판정: ${esc(o.verdict)}
+          ${o.cases && o.cases !== "-" ? ` (근거 결함사례 ${esc(o.cases)})` : ""}
+          <div class="exp">${esc(o.expl)}</div></div>`;
+      }).join("")}`;
+  });
+  $("score").textContent = `누적 ${right} / ${total}`;
+  $("grade").disabled = true;
+  $("next").style.display = "inline-block";
+}
+
+$("start").onclick = nextPage;
+$("grade").onclick = grade;
+$("next").onclick = nextPage;
 </script>
 </body>
 </html>
